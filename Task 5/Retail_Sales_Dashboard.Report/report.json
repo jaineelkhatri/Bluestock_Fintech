@@ -1,0 +1,109 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU08\", \"version\": \"5.59\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Performance Dashboard",
+      "filters": "[]",
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 1240,
+          "height": 65,
+          "config": "{\"name\": \"headerTitle\", \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"RETAIL SALES PERFORMANCE DASHBOARD\\n\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"18pt\", \"fontWeight\": \"bold\", \"color\": \"#1A365D\"}}, {\"value\": \"Bluestock Retail Analytics | Week 1 Deliverable | Executive Overview\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"10pt\", \"color\": \"#718096\"}}]}]}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 90,
+          "z": 1,
+          "width": 195,
+          "height": 105,
+          "config": "{\"name\": \"cardTotalSales\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Total Sales\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Total Sales\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Total Sales\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 225,
+          "y": 90,
+          "z": 2,
+          "width": 195,
+          "height": 105,
+          "config": "{\"name\": \"cardTotalOrders\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Total Orders\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Total Orders\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Total Orders\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 430,
+          "y": 90,
+          "z": 3,
+          "width": 195,
+          "height": 105,
+          "config": "{\"name\": \"cardAOV\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Average Order Value\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Average Order Value\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Average Order Value\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 635,
+          "y": 90,
+          "z": 4,
+          "width": 195,
+          "height": 105,
+          "config": "{\"name\": \"cardUnits\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Total Units Sold\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Total Units Sold\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Total Units Sold\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 840,
+          "y": 90,
+          "z": 5,
+          "width": 195,
+          "height": 105,
+          "config": "{\"name\": \"cardBasket\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Average Basket Size\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Average Basket Size\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Average Basket Size\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 1045,
+          "y": 90,
+          "z": 6,
+          "width": 215,
+          "height": 105,
+          "config": "{\"name\": \"cardCustomers\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Fields\": [{\"queryRef\": \"Fact_Transactions.Active Customers\"}]}}}",
+          "query": "{\"Commands\": [{\"SemanticQueryDataShapeCommand\": {\"Query\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"Fact_Transactions\"}], \"Select\": [{\"Measure\": {\"Property\": \"Active Customers\", \"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}}, \"Name\": \"Fact_Transactions.Active Customers\"}]}, \"Binding\": {\"Primary\": {\"Groupings\": [{\"Projections\": [0]}]}}}}]}"
+        },
+        {
+          "x": 20,
+          "y": 210,
+          "z": 7,
+          "width": 780,
+          "height": 260,
+          "config": "{\"name\": \"chartCategory\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Fact_Transactions.Shop_Category\"}], \"Y\": [{\"queryRef\": \"Fact_Transactions.Total Sales\"}]}}}"
+        },
+        {
+          "x": 820,
+          "y": 210,
+          "z": 8,
+          "width": 440,
+          "height": 260,
+          "config": "{\"name\": \"chartGender\", \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Fact_Transactions.Gender\"}], \"Y\": [{\"queryRef\": \"Fact_Transactions.Total Sales\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 485,
+          "z": 9,
+          "width": 640,
+          "height": 215,
+          "config": "{\"name\": \"chartState\", \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Fact_Transactions.State\"}], \"Y\": [{\"queryRef\": \"Fact_Transactions.Total Sales\"}]}}}"
+        },
+        {
+          "x": 680,
+          "y": 485,
+          "z": 10,
+          "width": 580,
+          "height": 215,
+          "config": "{\"name\": \"chartAgeGroup\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Fact_Transactions.Age_Group\"}], \"Y\": [{\"queryRef\": \"Fact_Transactions.Total Sales\"}]}}}"
+        }
+      ]
+    }
+  ]
+}

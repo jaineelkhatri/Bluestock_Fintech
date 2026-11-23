@@ -1,0 +1,184 @@
+/*
+================================================================================
+BLUESTOCK INTERNSHIP - DATA ANALYTICS PROGRAM: WEEK 1
+POWER BI DAX (DATA ANALYSIS EXPRESSIONS) REPOSITORY
+Dataset: Cleaned_Retail_Sales_Data.csv
+Model: Star Schema (Fact_Transactions, Dim_Customers, Dim_Categories, Dim_Geography)
+================================================================================
+*/
+
+// =============================================================================
+// SECTION 1: CORE REVENUE & VOLUME MEASURES
+// =============================================================================
+
+// 1. Total Gross Revenue
+Total Sales = 
+SUM(Fact_Transactions[Sales])
+
+// 2. Total Transactions Count
+Total Orders = 
+COUNTROWS(Fact_Transactions)
+
+// 3. Total Physical Units Sold
+Total Units Sold = 
+SUM(Fact_Transactions[Items_in_basket])
+
+// 4. Distinct Customer Count
+Active Customers = 
+DISTINCTCOUNT(Fact_Transactions[Customer_ID])
+
+// 5. Total Estimated Gross Profit ($)
+Total Gross Profit = 
+SUMX(
+    Fact_Transactions,
+    Fact_Transactions[Sales] * RELATED(Dim_Categories[Target_Margin_Pct])
+)
+
+// 6. Overall Gross Profit Margin (%)
+Gross Margin Pct = 
+DIVIDE([Total Gross Profit], [Total Sales], 0)
+
+
+// =============================================================================
+// SECTION 2: BASKET & VALUE EFFICIENCY MEASURES
+// =============================================================================
+
+// 7. Average Order Value (AOV)
+Average Order Value = 
+DIVIDE([Total Sales], [Total Orders], 0)
+
+// 8. Average Basket Size (Items per Transaction)
+Average Basket Size = 
+DIVIDE([Total Units Sold], [Total Orders], 0)
+
+// 9. Average Realized Price Per Item
+Avg Price Per Item = 
+DIVIDE([Total Sales], [Total Units Sold], 0)
+
+// 10. Orders Per Customer (Purchase Frequency)
+Orders Per Customer = 
+DIVIDE([Total Orders], [Active Customers], 0)
+
+// 11. Customer Lifetime Value (CLV Average)
+Average Customer LTV = 
+DIVIDE([Total Sales], [Active Customers], 0)
+
+
+// =============================================================================
+// SECTION 3: CONTRIBUTION & MARKET SHARE MEASURES
+// =============================================================================
+
+// 12. Percentage Share of Total Revenue (ignores visual filter context)
+Revenue Share Pct = 
+VAR TotalAllSales = CALCULATE([Total Sales], ALL(Fact_Transactions))
+RETURN
+    DIVIDE([Total Sales], TotalAllSales, 0)
+
+// 13. State Revenue Share
+State Revenue Share Pct = 
+VAR AllStateSales = CALCULATE([Total Sales], ALL(Dim_Geography[State]))
+RETURN
+    DIVIDE([Total Sales], AllStateSales, 0)
+
+// 14. Category Revenue Share
+Category Revenue Share Pct = 
+VAR AllCatSales = CALCULATE([Total Sales], ALL(Dim_Categories[Shop_Category]))
+RETURN
+    DIVIDE([Total Sales], AllCatSales, 0)
+
+
+// =============================================================================
+// SECTION 4: RANKING & SEGMENTATION MEASURES
+// =============================================================================
+
+// 15. Rank Category by Total Revenue
+Category Sales Rank = 
+RANKX(
+    ALLSELECTED(Dim_Categories[Shop_Category]),
+    [Total Sales],
+    ,
+    DESC,
+    Dense
+)
+
+// 16. Rank State by Total Revenue
+State Sales Rank = 
+RANKX(
+    ALLSELECTED(Dim_Geography[State]),
+    [Total Sales],
+    ,
+    DESC,
+    Dense
+)
+
+// 17. Multi-Purchase Repeat Customer Count
+Repeat Customer Count = 
+COUNTROWS(
+    FILTER(
+        VALUES(Fact_Transactions[Customer_ID]),
+        CALCULATE(COUNTROWS(Fact_Transactions)) > 1
+    )
+)
+
+// 18. Customer Retention / Repeat Rate (%)
+Repeat Customer Rate = 
+DIVIDE([Repeat Customer Count], [Active Customers], 0)
+
+
+// =============================================================================
+// SECTION 5: STATISTICAL & CONDITIONAL FORMATTING MEASURES
+// =============================================================================
+
+// 19. Median Sales Transaction (DAX MEDIANX)
+Median Sales Amount = 
+MEDIANX(Fact_Transactions, Fact_Transactions[Sales])
+
+// 20. Outlier Transaction Count
+Outlier Orders Count = 
+CALCULATE(
+    COUNTROWS(Fact_Transactions),
+    Fact_Transactions[Is_Outlier] = TRUE()
+)
+
+// 21. Conditional Formatting Color Indicator for Performance
+Category Performance KPI Color = 
+VAR CurrentShare = [Category Revenue Share Pct]
+RETURN
+    SWITCH(
+        TRUE(),
+        CurrentShare >= 0.20, "#38A169", // Dark Green for >20% Share
+        CurrentShare >= 0.12, "#3182CE", // Blue for 12%-20% Share
+        "#E53E3E"                        // Red for <12% Share
+    )
+
+// 22. Dynamic Chart Title Helper
+Dynamic Category Header = 
+"Category Performance Analysis (" & [Total Orders] & " Orders | " & FORMAT([Total Sales], "$#,##0") & ")"
+
+
+// =============================================================================
+// SECTION 6: CALCULATED COLUMNS (DATA MODEL LEVEL)
+// =============================================================================
+
+// Calculated Column: Customer Spending Tier
+// Table: Dim_Customers
+/*
+Customer Tier = 
+VAR CustSpend = CALCULATE(SUM(Fact_Transactions[Sales]))
+RETURN
+    IF(CustSpend >= 1000, "VIP Tier ($1000+)",
+    IF(CustSpend >= 500, "Mid Tier ($500-$999)",
+    "Standard Tier (<$500)"))
+*/
+
+// Calculated Column: Basket Segment
+// Table: Fact_Transactions
+/*
+Basket Segment = 
+SWITCH(
+    TRUE(),
+    Fact_Transactions[Items_in_basket] <= 3, "Small (2-3 items)",
+    Fact_Transactions[Items_in_basket] <= 6, "Medium (4-6 items)",
+    "Bulk (7+ items)"
+)
+*/

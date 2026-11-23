@@ -1,0 +1,141 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Fact_Transactions",
+        "columns": [
+          {
+            "name": "Transaction_ID",
+            "dataType": "int64",
+            "sourceColumn": "Transaction_ID"
+          },
+          {
+            "name": "Customer_ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer_ID"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State"
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age"
+          },
+          {
+            "name": "Shop_Category",
+            "dataType": "string",
+            "sourceColumn": "Shop_Category"
+          },
+          {
+            "name": "Sales",
+            "dataType": "double",
+            "sourceColumn": "Sales",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender"
+          },
+          {
+            "name": "Items_in_basket",
+            "dataType": "int64",
+            "sourceColumn": "Items_in_basket"
+          },
+          {
+            "name": "Age_Group",
+            "dataType": "string",
+            "sourceColumn": "Age_Group"
+          },
+          {
+            "name": "Basket_Segment",
+            "dataType": "string",
+            "sourceColumn": "Basket_Segment"
+          },
+          {
+            "name": "Sales_Tier",
+            "dataType": "string",
+            "sourceColumn": "Sales_Tier"
+          },
+          {
+            "name": "Price_Per_Item",
+            "dataType": "double",
+            "sourceColumn": "Price_Per_Item",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+          },
+          {
+            "name": "Is_Outlier",
+            "dataType": "boolean",
+            "sourceColumn": "Is_Outlier"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Transactions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let\n",
+                "    Source = Csv.Document(File.Contents(\"c:/Users/Jaineel/OneDrive/Desktop/Bluestock_intern/Cleaned_Retail_Sales_Data.csv\"),[Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),\n",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{\"Transaction_ID\", Int64.Type}, {\"Customer_ID\", Int64.Type}, {\"State\", type text}, {\"Age\", Int64.Type}, {\"Shop_Category\", type text}, {\"Sales\", type number}, {\"Gender\", type text}, {\"Items_in_basket\", Int64.Type}, {\"Age_Group\", type text}, {\"Basket_Segment\", type text}, {\"Sales_Tier\", type text}, {\"Price_Per_Item\", type number}, {\"Is_Outlier\", type logical})\n",
+                "in\n",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM(Fact_Transactions[Sales])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+          },
+          {
+            "name": "Total Orders",
+            "expression": "COUNTROWS(Fact_Transactions)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Units Sold",
+            "expression": "SUM(Fact_Transactions[Items_in_basket])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Total Sales], [Total Orders], 0)",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+          },
+          {
+            "name": "Average Basket Size",
+            "expression": "DIVIDE([Total Units Sold], [Total Orders], 0)",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Active Customers",
+            "expression": "DISTINCTCOUNT(Fact_Transactions[Customer_ID])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Revenue Share Pct",
+            "expression": "VAR TotalAllSales = CALCULATE([Total Sales], ALL(Fact_Transactions)) RETURN DIVIDE([Total Sales], TotalAllSales, 0)",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ]
+  }
+}
