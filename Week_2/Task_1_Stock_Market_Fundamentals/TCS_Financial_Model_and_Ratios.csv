@@ -1,0 +1,44 @@
+Category,Metric,Unit,FY2022,FY2023,FY2024,YoY_Growth_FY24_Pct,Three_Year_CAGR_Pct
+Income Statement,Revenue from Operations,INR Crore,191754,225458,240893,6.85,12.08
+Income Statement,Other Income,INR Crore,4018,3449,3754,8.84,-3.34
+Income Statement,Total Income,INR Crore,195772,228907,244647,6.88,11.78
+Income Statement,Employee Benefit Expenses,INR Crore,107678,127522,136991,7.43,12.79
+Income Statement,Fees to External Consultants,INR Crore,17708,21570,21804,1.08,10.97
+Income Statement,Depreciation and Amortization,INR Crore,4604,5022,4985,-0.74,4.05
+Income Statement,Other Operating Expenses,INR Crore,13311,17113,17836,4.22,15.75
+Income Statement,Total Operating Expenses,INR Crore,143301,171227,181616,6.07,12.58
+Income Statement,Operating Profit (EBITDA),INR Crore,57065,62698,68016,8.48,9.18
+Income Statement,Operating Profit (EBIT),INR Crore,53057,59253,64262,8.45,10.08
+Income Statement,Finance Costs,INR Crore,784,779,777,-0.26,-0.45
+Income Statement,Profit Before Tax (PBT),INR Crore,51686,56907,62254,9.39,9.75
+Income Statement,Tax Expense,INR Crore,13238,14604,16076,10.08,10.20
+Income Statement,Profit After Tax (PAT),INR Crore,38327,42147,45908,8.92,9.44
+Income Statement,Diluted EPS,INR,103.62,115.19,126.88,10.15,10.66
+Balance Sheet,Share Capital,INR Crore,366,366,362,-1.09,-0.55
+Balance Sheet,Other Equity (Reserves),INR Crore,88773,90078,90140,0.07,0.76
+Balance Sheet,Net Worth (Shareholders Equity),INR Crore,89139,90444,90502,0.06,0.76
+Balance Sheet,Non-Current Liabilities,INR Crore,9522,9823,9910,0.89,2.02
+Balance Sheet,Current Liabilities,INR Crore,42757,42911,42895,-0.04,0.16
+Balance Sheet,Total Liabilities and Equity,INR Crore,141418,143178,143307,0.09,0.66
+Balance Sheet,Non-Current Assets,INR Crore,35722,35559,35465,-0.26,-0.36
+Balance Sheet,Current Assets,INR Crore,105696,107619,107842,0.21,1.01
+Balance Sheet,Cash and Bank Balances,INR Crore,12488,11032,6895,-37.50,-25.75
+Balance Sheet,Current Investments,INR Crore,28954,31250,33850,8.32,8.13
+Balance Sheet,Trade Receivables (Debtors),INR Crore,41810,41210,42670,3.54,1.02
+Cash Flow,Cash Flow from Operating Activities (CFO),INR Crore,39949,41965,44343,5.67,5.36
+Cash Flow,Capital Expenditure (Capex),INR Crore,-3005,-3150,-3250,3.17,4.00
+Cash Flow,Free Cash Flow (FCF = CFO - Capex),INR Crore,36944,38815,41093,5.87,5.47
+Cash Flow,Cash Flow from Investing Activities (CFI),INR Crore,-15432,-5820,-6150,5.67,-36.87
+Cash Flow,Cash Flow from Financing Activities (CFF),INR Crore,-25835,-37580,-42330,12.64,27.99
+Financial Ratios,EBITDA Margin,Percentage,29.15,27.42,27.80,1.39,-2.34
+Financial Ratios,Operating EBIT Margin,Percentage,27.67,26.28,26.68,1.52,-1.81
+Financial Ratios,Net Profit Margin (PAT Margin),Percentage,19.99,18.69,19.06,1.98,-2.36
+Financial Ratios,Return on Equity (ROE),Percentage,43.60,46.94,50.74,8.09,7.88
+Financial Ratios,Return on Capital Employed (ROCE),Percentage,55.30,60.80,65.90,8.39,9.17
+Financial Ratios,Current Ratio,Ratio,2.47,2.51,2.51,0.00,0.81
+Financial Ratios,Debt to Equity Ratio,Ratio,0.00,0.00,0.00,0.00,0.00
+Financial Ratios,Interest Coverage Ratio,Multiple,67.67,76.06,82.70,8.73,10.55
+Financial Ratios,Asset Turnover Ratio,Multiple,1.36,1.57,1.68,7.01,11.16
+Financial Ratios,Days Sales Outstanding (DSO),Days,79.58,66.72,64.65,-3.10,-9.86
+Financial Ratios,Cash Conversion Ratio (CFO to PAT),Percentage,104.23,99.57,96.59,-2.99,-3.73
+Financial Ratios,Dividend Payout Ratio,Percentage,41.50,99.83,57.53,-42.37,17.76
