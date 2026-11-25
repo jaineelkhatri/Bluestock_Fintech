@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "b1e9c8a4-7f12-4f32-9c98-1f4874b26a10",
+    "name": "Bluestock FinTech - Market Data & Exchange REST API Collection",
+    "description": "Comprehensive Postman/Bruno collection for FinTech Data Analysts at Bluestock. Demonstrates GET requests, query parameters, header configuration, JSON response inspection, and test assertion scripts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Fetch Latest USD Base FX Rates (Public GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Bluestock-FinTech-Data-Analyst/1.0",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://open.er-api.com/v6/latest/USD",
+          "protocol": "https",
+          "host": ["open", "er-api", "com"],
+          "path": ["v6", "latest", "USD"]
+        },
+        "description": "Retrieves real-time global exchange rates against USD base currency. Returns JSON payload with 160+ currency pairs."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Fetch Latest INR Base FX Rates (Query Parameter & Cross Rates)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://open.er-api.com/v6/latest/INR",
+          "protocol": "https",
+          "host": ["open", "er-api", "com"],
+          "path": ["v6", "latest", "INR"]
+        },
+        "description": "Retrieves currency exchange rates denominated in Indian Rupees (INR), essential for domestic FinTech wealth calculators and remittance tracking."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Sample Authenticated Market Data Request (API Key in Header)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{BLUESTOCK_API_KEY}}",
+            "type": "text",
+            "description": "Client authentication token passed in custom HTTP header."
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://api.example-fintech.com/v1/market/quote?symbol=TCS.NS&exchange=NSE&interval=1d",
+          "protocol": "https",
+          "host": ["api", "example-fintech", "com"],
+          "path": ["v1", "market", "quote"],
+          "query": [
+            {
+              "key": "symbol",
+              "value": "TCS.NS",
+              "description": "NSE scrip identifier for Tata Consultancy Services"
+            },
+            {
+              "key": "exchange",
+              "value": "NSE",
+              "description": "Target Stock Exchange"
+            },
+            {
+              "key": "interval",
+              "value": "1d",
+              "description": "Candlestick aggregation interval"
+            }
+          ]
+        },
+        "description": "Demonstrates standard FinTech market data API pattern with authentication headers and structured query parameters."
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Sample Order Placement Payload (HTTP POST with JSON Body)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{JWT_ACCESS_TOKEN}}",
+            "type": "text",
+            "description": "OAuth 2.0 / JWT Bearer authentication token."
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"BS_USER_98412\",\n  \"tradingsymbol\": \"TCS\",\n  \"exchange\": \"NSE\",\n  \"transaction_type\": \"BUY\",\n  \"order_type\": \"LIMIT\",\n  \"quantity\": 10,\n  \"price\": 4150.00,\n  \"product\": \"CNC\",\n  \"validity\": \"DAY\",\n  \"tag\": \"internship_demo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.example-fintech.com/v1/orders/place",
+          "protocol": "https",
+          "host": ["api", "example-fintech", "com"],
+          "path": ["v1", "orders", "place"]
+        },
+        "description": "Illustrates standard HTTP POST method used by FinTech trading applications to place delivery (CNC) equity orders."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "BLUESTOCK_API_KEY",
+      "value": "demo_api_key_bluestock_analyst_2026",
+      "type": "string"
+    },
+    {
+      "key": "JWT_ACCESS_TOKEN",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.sample_fintech_token",
+      "type": "string"
+    }
+  ]
+}
