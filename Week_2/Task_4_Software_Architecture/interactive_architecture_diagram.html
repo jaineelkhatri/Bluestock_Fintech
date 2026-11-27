@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bluestock FinTech - End-to-End Data Flow Architecture</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #151c2d;
+      --card-hover: #1c253b;
+      --border: #243049;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --c-frontend: #38bdf8;
+      --c-backend: #a855f7;
+      --c-db: #10b981;
+      --c-pipeline: #f59e0b;
+      --c-analytics: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); padding: 30px; line-height: 1.5; }
+    .header { text-align: center; margin-bottom: 35px; }
+    .header h1 { font-size: 26px; color: #fff; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .header p { color: var(--text-muted); font-size: 14px; max-width: 800px; margin: 0 auto; }
+    
+    .pipeline-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      position: relative;
+      margin-bottom: 30px;
+    }
+    
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.5);
+    }
+    
+    .stage-card.frontend { border-top: 4px solid var(--c-frontend); }
+    .stage-card.backend { border-top: 4px solid var(--c-backend); }
+    .stage-card.db { border-top: 4px solid var(--c-db); }
+    .stage-card.pipeline { border-top: 4px solid var(--c-pipeline); }
+    .stage-card.analytics { border-top: 4px solid var(--c-analytics); }
+    
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .stage-card.frontend .badge { color: var(--c-frontend); }
+    .stage-card.backend .badge { color: var(--c-backend); }
+    .stage-card.db .badge { color: var(--c-db); }
+    .stage-card.pipeline .badge { color: var(--c-pipeline); }
+    .stage-card.analytics .badge { color: var(--c-analytics); }
+    
+    .stage-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .stage-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; min-height: 36px; }
+    
+    .tech-pill-container { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tech-pill {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+    
+    .item-list { list-style: none; font-size: 12px; color: #cbd5e1; }
+    .item-list li { margin-bottom: 8px; padding-left: 14px; position: relative; }
+    .item-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    
+    .connector-banner {
+      background: #1e293b;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+    .arrow-icon { color: #38bdf8; font-weight: bold; }
+
+    .detail-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .detail-panel h3 { font-size: 18px; margin-bottom: 12px; color: #fff; }
+    .detail-panel p { color: #94a3b8; font-size: 14px; margin-bottom: 16px; }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .matrix-box {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+    .matrix-box h4 { font-size: 13px; color: #38bdf8; margin-bottom: 6px; }
+    .matrix-box p { font-size: 12px; color: #cbd5e1; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Bluestock FinTech: End-to-End Data Flow Architecture</h1>
+    <p>How an equity order or user action flows through secure client-server microservices, transactional databases, streaming pipelines, and into executive BI dashboards.</p>
+  </div>
+
+  <div class="connector-banner">
+    <div><strong>Action:</strong> User clicks 'Buy 10 TCS'</div>
+    <div class="arrow-icon">──► REST JSON ──►</div>
+    <div><strong>Auth & RMS:</strong> JWT Validation + Margin Check</div>
+    <div class="arrow-icon">──► ACID Commit ──►</div>
+    <div><strong>Storage:</strong> PostgreSQL + Redis Cache</div>
+    <div class="arrow-icon">──► CDC Kafka ──►</div>
+    <div><strong>Analytics:</strong> Power BI Real-Time Dashboard</div>
+  </div>
+
+  <div class="pipeline-container">
+    <!-- Stage 1 -->
+    <div class="stage-card frontend" onclick="showDetails('frontend')">
+      <div class="badge">Layer 1</div>
+      <div class="stage-title">Frontend Client</div>
+      <div class="stage-subtitle">User Interface & Direct Interactions</div>
+      <div class="tech-pill-container">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">Next.js</span>
+        <span class="tech-pill">Flutter</span>
+        <span class="tech-pill">WebSockets</span>
+      </div>
+      <ul class="item-list">
+        <li>Order Placement (Market, Limit, SL)</li>
+        <li>IPO Application & Status Check</li>
+        <li>Live Watchlist & Market Depth</li>
+        <li>Client-side Schema Validation (Zod)</li>
+      </ul>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="stage-card backend" onclick="showDetails('backend')">
+      <div class="badge">Layer 2</div>
+      <div class="stage-title">Gateway & Backend</div>
+      <div class="stage-subtitle">Microservices & Risk Engine (RMS)</div>
+      <div class="tech-pill-container">
+        <span class="tech-pill">Kong Gateway</span>
+        <span class="tech-pill">FastAPI / Go</span>
+        <span class="tech-pill">JWT 2FA</span>
+        <span class="tech-pill">FIX Protocol</span>
+      </div>
+      <ul class="item-list">
+        <li>Reverse Proxy & SSL Termination</li>
+        <li>Pre-Trade Risk Management (RMS)</li>
+        <li>Order Routing to Exchange Gateways</li>
+        <li>Structured Audit & Error Logging</li>
+      </ul>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="stage-card db" onclick="showDetails('db')">
+      <div class="badge">Layer 3</div>
+      <div class="stage-title">Transactional DB</div>
+      <div class="stage-subtitle">OLTP & In-Memory Storage</div>
+      <div class="tech-pill-container">
+        <span class="tech-pill">PostgreSQL 16</span>
+        <span class="tech-pill">Redis 7</span>
+        <span class="tech-pill">ACID</span>
+        <span class="tech-pill">WAL Logs</span>
+      </div>
+      <ul class="item-list">
+        <li>Single Source of Truth for Ledger</li>
+        <li>Row-Level Locking for Fund Safety</li>
+        <li>Redis Sub-ms Cache for Live Ticks</li>
+        <li>High Availability (HA) Replication</li>
+      </ul>
+    </div>
+
+    <!-- Stage 4 -->
+    <div class="stage-card pipeline" onclick="showDetails('pipeline')">
+      <div class="badge">Layer 4</div>
+      <div class="stage-title">Data Pipeline</div>
+      <div class="stage-subtitle">Streaming CDC & Scheduled ETL</div>
+      <div class="tech-pill-container">
+        <span class="tech-pill">Debezium</span>
+        <span class="tech-pill">Apache Kafka</span>
+        <span class="tech-pill">Airflow</span>
+        <span class="tech-pill">dbt</span>
+      </div>
+      <ul class="item-list">
+        <li>Change Data Capture from Postgres WAL</li>
+        <li>Pub/Sub Event Bus for Zero Data Loss</li>
+        <li>Nightly Batch Aggregation DAGs</li>
+        <li>Data Cleansing & Deduplication</li>
+      </ul>
+    </div>
+
+    <!-- Stage 5 -->
+    <div class="stage-card analytics" onclick="showDetails('analytics')">
+      <div class="badge">Layer 5</div>
+      <div class="stage-title">Analytics & BI</div>
+      <div class="stage-subtitle">OLAP Warehouse & Executive Dashboards</div>
+      <div class="tech-pill-container">
+        <span class="tech-pill">Snowflake</span>
+        <span class="tech-pill">ClickHouse</span>
+        <span class="tech-pill">Power BI</span>
+        <span class="tech-pill">Metabase</span>
+      </div>
+      <ul class="item-list">
+        <li>Columnar Multi-Terabyte Analytical Queries</li>
+        <li>Real-Time Trader Churn Monitoring</li>
+        <li>Brokerage Revenue & Margin Attribution</li>
+        <li>SEBI Regulatory & Surveillance Reports</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <h3 id="panel-title">Data Analyst Architectural Collaboration</h3>
+    <p id="panel-desc">Click on any layer above to inspect latency constraints, security protocols, and how Data Analysts interface with the system.</p>
+    <div class="matrix-grid">
+      <div class="matrix-box">
+        <h4>Latency Benchmark</h4>
+        <p id="box-latency">Real-time (sub-50ms) to Batch (Hourly / Daily)</p>
+      </div>
+      <div class="matrix-box">
+        <h4>Data Protocol</h4>
+        <p id="box-protocol">HTTPS REST, WebSockets, Kafka Protocol, Parquet</p>
+      </div>
+      <div class="matrix-box">
+        <h4>Analyst Touchpoint</h4>
+        <p id="box-analyst">Validating event schemas, building analytical models, verifying ledger reconciliations</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      frontend: {
+        title: "Layer 1: Frontend Client Application",
+        desc: "Web (Next.js/React) and mobile (Flutter) apps where retail users place trades, analyze technical charts, and subscribe to IPOs. Events are emitted via HTTPS REST for discrete operations and WebSockets for sub-second quote feeds.",
+        latency: "< 100ms render; < 20ms WebSocket tick updates",
+        protocol: "HTTPS / REST, WSS (WebSockets), JSON",
+        analyst: "Tracking UX conversion funnels, order form drop-offs, and behavioral heatmaps."
+      },
+      backend: {
+        title: "Layer 2: API Gateway & Microservices",
+        desc: "Ingests client requests, verifies JWT 2FA session claims, performs real-time pre-trade risk checks (margin availability, scrip circuit limits), and dispatches orders to exchange gateways (NSE/BSE).",
+        latency: "< 5ms processing overhead; 99.99% availability SLA",
+        protocol: "gRPC internal, REST external, FIX Protocol to Exchanges",
+        analyst: "Auditing transaction logs, error rate anomalies (HTTP 4xx/5xx), and rejection reasons."
+      },
+      db: {
+        title: "Layer 3: Transactional Database (OLTP)",
+        desc: "PostgreSQL holds the normalized financial ledger (orders, trade executions, ledger entries) with full ACID guarantees. Redis caches real-time quotes and session keys to relieve DB load.",
+        latency: "Write: < 10ms; Read (Redis): < 1ms",
+        protocol: "TCP / PostgreSQL Native Protocol, RESP (Redis)",
+        analyst: "Querying operational tables for immediate customer support issue resolution."
+      },
+      pipeline: {
+        title: "Layer 4: Event Streaming & Data Pipeline (CDC/ETL)",
+        desc: "Debezium streams every database mutation from the Postgres Write-Ahead Log (WAL) into Kafka topics. Apache Airflow orchestrates dbt models to clean, transform, and aggregate raw logs into star schemas.",
+        latency: "CDC Streaming: < 500ms; Batch DAGs: Hourly & Nightly at 00:00 UTC",
+        protocol: "Kafka Protocol, SQL, Parquet, Avro",
+        analyst: "Designing dbt staging models, data quality assertions, and automated reconciliations."
+      },
+      analytics: {
+        title: "Layer 5: Analytical Warehouse & BI Dashboards",
+        desc: "Snowflake / ClickHouse stores historical billions of trade rows in columnar format. Power BI and Metabase provide executive dashboards for churn prediction, marketing CAC/LTV, and risk exposure.",
+        latency: "Analytical queries: 1s to 5s across billions of rows",
+        protocol: "ODBC / JDBC, Arrow Flight, HTTPS BI Embeds",
+        analyst: "Building DAX measures, executive KPIs, cohort retention charts, and regulatory filings."
+      }
+    };
+
+    function showDetails(layer) {
+      const item = data[layer];
+      document.getElementById('panel-title').innerText = item.title;
+      document.getElementById('panel-desc').innerText = item.desc;
+      document.getElementById('box-latency').innerText = item.latency;
+      document.getElementById('box-protocol').innerText = item.protocol;
+      document.getElementById('box-analyst').innerText = item.analyst;
+    }
+  </script>
+</body>
+</html>
