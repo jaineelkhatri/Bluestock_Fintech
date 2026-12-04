@@ -1,0 +1,17 @@
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.DS_Store
+
+.venv/
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+data/runs/
+*.inspect.ndjson
