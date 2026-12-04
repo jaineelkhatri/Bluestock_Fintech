@@ -18,6 +18,14 @@ The curriculum is structured across two foundational tracks:
 
 ## 🚀 Quick Navigation to Deliverables
 
+### Mutual Fund Analytics Capstone
+
+- [Capstone overview and setup](bluestock_mf_capstone/README.md)
+- [Final report (18 pages)](bluestock_mf_capstone/reports/Final_Report.pdf)
+- [Final presentation (12 slides)](bluestock_mf_capstone/reports/Bluestock_MF_Presentation.pptx)
+- [Power BI dashboard](bluestock_mf_capstone/dashboard/bluestock_mf_dashboard.pbix)
+- [Tagged submission v1.0](https://github.com/jaineelkhatri/Bluestock_Fintech/tree/v1.0/bluestock_mf_capstone)
+
 ### 📈 Week 2: FinTech Domain & Software Ecosystem (Due: 23 Nov 2026)
 * **Master Summary:** [`Week_2/Week_2_Master_Executive_Summary.md`](file:///c:/Users/Jaineel/OneDrive/Desktop/Bluestock_intern/Week_2/Week_2_Master_Executive_Summary.md)
 * **Task 1 (Stock Market Fundamentals):**
