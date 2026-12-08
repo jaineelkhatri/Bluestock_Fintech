@@ -1,0 +1,12 @@
+Dataset,Total Rows,Total Columns,Missing Values,Duplicate Rows,Memory Usage (MB)
+01_fund_master,40,15,0,0,0.03
+02_nav_history,46000,3,0,0,3.29
+03_aum_by_fund_house,90,5,0,0,0.01
+04_monthly_sip_inflows,48,6,12,0,0.0
+05_category_inflows,144,3,0,0,0.02
+06_industry_folio_count,21,6,0,0,0.0
+07_scheme_performance,40,19,0,0,0.02
+08_investor_transactions (1),32778,13,0,0,18.19
+09_portfolio_holdings,322,8,0,0,0.08
+10_benchmark_indices,8050,3,0,0,0.97
+live_nav_all_schemes,20517,4,0,0,2.71
