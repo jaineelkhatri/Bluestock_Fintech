@@ -49,3 +49,21 @@ venv.bak/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Nifty100 local caches, secrets, and input files
+/nifty100/**/.pytest_cache/
+/nifty100/**/.env.*
+!/nifty100/**/.env.example
+!/nifty100/**/.env.template
+/nifty100/**/*.pem
+/nifty100/**/*.key
+/nifty100/**/*.pfx
+/nifty100/**/*.db
+/nifty100/**/*.sqlite
+/nifty100/**/*.sqlite3
+/nifty100/data/*.db-*
+/nifty100/data/*.sqlite-*
+/nifty100/data/*.sqlite3-*
+/nifty100/data/raw/
+/nifty100/data/supporting/
+/nifty100/docs/*.pdf
