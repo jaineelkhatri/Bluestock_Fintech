@@ -1,0 +1,32 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+
+const [packages, folder] = process.argv.slice(2);
+const require = createRequire(path.join(path.resolve(packages), "loader.cjs"));
+const { Workbook, SpreadsheetFile } = await import(pathToFileURL(require.resolve("@oai/artifact-tool")).href);
+const { year, columns, rows } = JSON.parse(await fs.readFile(path.join(folder, "valuation.json"), "utf8"));
+const workbook = Workbook.create();
+const sheet = workbook.worksheets.add("Valuation Summary");
+const last = 4 + rows.length;
+sheet.showGridLines = false;
+sheet.getRange("A2").values = [["Nifty 100 · Valuation summary"]];
+sheet.getRange("A3").values = [[`Reference market year ${year} · historical simulated inputs · blank values indicate missing data`]];
+sheet.getRangeByIndexes(3, 0, rows.length + 1, columns.length).values = [columns, ...rows];
+sheet.getRange(`A2:J${last}`).format.font = { name: "Helvetica Neue", size: 10 };
+sheet.getRange("A2").format.font = { name: "Helvetica Neue", size: 14, bold: true };
+sheet.getRange("A4:J4").format = { fill: "#17344B", font: { name: "Helvetica Neue", color: "#FFFFFF", bold: true } };
+const widths = [15, 37, 24, 13, 13, 16, 20, 21, 31, 15];
+widths.forEach((width, index) => {
+  sheet.getRangeByIndexes(3, index, 1, 1).format.columnWidth = width;
+});
+sheet.getRange(`D5:I${last}`).setNumberFormat("#,##0.00");
+const flags = sheet.getRange(`J5:J${last}`);
+flags.conditionalFormats.addCustom('=$J5="Caution"', { fill: "#FCE1D7" });
+flags.conditionalFormats.addCustom('=$J5="Discount"', { fill: "#D4EEE4" });
+sheet.freezePanes.freezeRows(4);
+workbook.recalculate();
+const preview = await workbook.render({sheetName: sheet.name, range: "A2:J12", format: "png"});
+await fs.writeFile(path.join(folder, "valuation_preview.png"), new Uint8Array(await preview.arrayBuffer()));
+await (await SpreadsheetFile.exportXlsx(workbook)).save(path.join(folder, "valuation_summary.xlsx"));
