@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Nifty 100 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Companies",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies"
+      }
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS"
+      }
+    },
+    {
+      "name": "Profit And Loss",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/pl"
+      }
+    },
+    {
+      "name": "Balance Sheet",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/bs"
+      }
+    },
+    {
+      "name": "Cash Flow",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/cashflow"
+      }
+    },
+    {
+      "name": "Ratios",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/ratios"
+      }
+    },
+    {
+      "name": "Tearsheet",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/tearsheet"
+      }
+    },
+    {
+      "name": "Screener",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/screener?min_roe=15&max_de=1"
+      }
+    },
+    {
+      "name": "Sectors",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/sectors"
+      }
+    },
+    {
+      "name": "Sector Companies",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/sectors/Information%20Technology/companies"
+      }
+    },
+    {
+      "name": "Peers",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/peers/IT%20Services"
+      }
+    },
+    {
+      "name": "Peer Comparison",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/peers/compare"
+      }
+    },
+    {
+      "name": "Market Cap",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/market-cap/TCS"
+      }
+    },
+    {
+      "name": "Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/portfolio/stats"
+      }
+    },
+    {
+      "name": "Documents",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/companies/TCS/documents"
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/health"
+      }
+    }
+  ]
+}
