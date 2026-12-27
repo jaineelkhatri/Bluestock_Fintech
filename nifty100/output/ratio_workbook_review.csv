@@ -1,0 +1,21 @@
+company_id,year,metric,workbook_cells,formula,expected,computed,absolute_difference,tolerance,result
+HDFCBANK,2024-03,net_profit_margin_pct,"profitandloss.xlsx!D509,M509",net profit / sales × 100,23.0728823299218400205888263311,23.07288232992184,2.05888263311E-17,0.000001,PASS
+HDFCBANK,2024-03,return_on_equity_pct,profitandloss.xlsx!M509; balancesheet.xlsx!D503:E503,net profit / (equity capital + reserves) × 100,14.3397400503071893706342737447,14.33974005030719,6.293657262553E-16,0.000001,PASS
+HDFCBANK,2024-03,free_cash_flow_cr,cashflow.xlsx!D489:E489,operating cash flow + investing cash flow,35669,35669.0,0.0,0.000001,PASS
+HDFCBANK,2024-03,revenue_cagr_5yr,"profitandloss.xlsx!D504,D509",((current sales / starting sales)^(1/5) − 1) × 100,21.9509842816912254532014192890,21.95098428169122,5.4532014192890E-15,0.1,PASS
+INFY,2024-03,net_profit_margin_pct,"profitandloss.xlsx!D625,M625",net profit / sales × 100,17.0807574673000585670592828789,17.08075746730006,1.4329407171211E-15,0.000001,PASS
+INFY,2024-03,return_on_equity_pct,profitandloss.xlsx!M625; balancesheet.xlsx!D629:E629,net profit / (equity capital + reserves) × 100,29.7880067184166326206364337918,29.788006718416632,6.206364337918E-16,0.000001,PASS
+INFY,2024-03,free_cash_flow_cr,cashflow.xlsx!D608:E608,operating cash flow + investing cash flow,20117,20117.0,0.0,0.000001,PASS
+INFY,2024-03,revenue_cagr_5yr,"profitandloss.xlsx!D620,D625",((current sales / starting sales)^(1/5) − 1) × 100,13.1991009305562253410616554310,13.199100930556229,3.6589383445690E-15,0.1,PASS
+ITC,2024-03,net_profit_margin_pct,"profitandloss.xlsx!D675,M675",net profit / sales × 100,29.2820252307171281009228685124,29.282025230717128,1.009228685124E-16,0.000001,PASS
+ITC,2024-03,return_on_equity_pct,profitandloss.xlsx!M675; balancesheet.xlsx!D679:E679,net profit / (equity capital + reserves) × 100,27.8510743956943642879192559088,27.851074395694365,7.120807440912E-16,0.000001,PASS
+ITC,2024-03,free_cash_flow_cr,cashflow.xlsx!D651:E651,operating cash flow + investing cash flow,18742,18742.0,0.0,0.000001,PASS
+ITC,2024-03,revenue_cagr_5yr,"profitandloss.xlsx!D670,D675",((current sales / starting sales)^(1/5) − 1) × 100,7.95089684625443106469113167600,7.950896846254429,2.06469113167600E-15,0.1,PASS
+RELIANCE,2024-03,net_profit_margin_pct,"profitandloss.xlsx!D958,M958",net profit / sales × 100,8.78936555729938901562887565751,8.789365557299389,1.562887565751E-17,0.000001,PASS
+RELIANCE,2024-03,return_on_equity_pct,profitandloss.xlsx!M958; balancesheet.xlsx!D1021:E1021,net profit / (equity capital + reserves) × 100,9.95865055369945846214339095706,9.958650553699458,4.6214339095706E-16,0.000001,PASS
+RELIANCE,2024-03,free_cash_flow_cr,cashflow.xlsx!D908:E908,operating cash flow + investing cash flow,45207,45207.0,0.0,0.000001,PASS
+RELIANCE,2024-03,revenue_cagr_5yr,"profitandloss.xlsx!D953,D958",((current sales / starting sales)^(1/5) − 1) × 100,9.60609709461697591816621894100,9.606097094616972,3.91816621894100E-15,0.1,PASS
+TCS,2024-03,net_profit_margin_pct,"profitandloss.xlsx!D1100,M1100",net profit / sales × 100,19.1367121502077685943551701378,19.136712150207767,1.5943551701378E-15,0.000001,PASS
+TCS,2024-03,return_on_equity_pct,profitandloss.xlsx!M1100; balancesheet.xlsx!D1261:E1261,net profit / (equity capital + reserves) × 100,50.9443136734851749936456364862,50.944313673485176,1.0063543635138E-15,0.000001,PASS
+TCS,2024-03,free_cash_flow_cr,cashflow.xlsx!D1040:E1040,operating cash flow + investing cash flow,50429,50429.0,0.0,0.000001,PASS
+TCS,2024-03,revenue_cagr_5yr,"profitandloss.xlsx!D1095,D1100",((current sales / starting sales)^(1/5) − 1) × 100,10.4636148017165932389342506620,10.463614801716602,8.7610657493380E-15,0.1,PASS
