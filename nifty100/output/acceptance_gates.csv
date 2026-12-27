@@ -1,0 +1,21 @@
+gate,criterion,status,evidence
+AC-01,Data coverage,PASS,92 companies
+AC-02,Time coverage,PASS,84/92 companies (91.3%) have 10+ years in all three statements
+AC-03,Schema integrity,PASS,0 foreign-key violations in the integrated snapshot
+AC-04,Ratio count,PASS,"1,155 rows against the board's 1,100 threshold. 493 rows have all 14 KPIs. The deliverables document lists 1,184 rows."
+AC-05,CAGR accuracy,PASS,"TCS, HDFCBANK and RELIANCE checked against source sales. Largest error 0.000000 pp."
+AC-06,ROE source comparison,FAIL,0/5 within 5% relative of the undated company-master ROE. See acceptance_roe_check.csv.
+AC-07,Quality preset,PASS,18 results under the delivered preset
+AC-08,Dashboard profile time,PASS,Five cached profile selections tested. Slowest local Streamlit rerun 0.054s.
+AC-09,Dashboard CSV,PASS,Dashboard export bytes parsed and verified against visible headers and preset rows.
+AC-10,PDF layout,PASS,Both pages of five representative tearsheets rendered and visually reviewed.
+AC-11,API health,PASS,HTTP 200 with counts for ten foundation tables
+AC-12,API ratios,PASS,TCS endpoint returned 13 reporting periods across 12 years
+AC-13,API screener parity,PASS,All 6 named presets checked against Excel. Custom min_roe=15 and max_de=1 matched the rule engine (36 results).
+AC-14,Peer group coverage,PASS,11 groups and 56 assigned companies
+AC-15,Cluster coverage,PASS,"92 assigned companies, 5 clusters"
+AC-16,NLP coverage,FAIL,47/92 have both a qualifying pro and con. All 92 have at least one qualifying signal.
+AC-17,Tearsheet coverage,FAIL,"91 reports. Smallest 99,192 bytes. JIOFIN excluded under the three-year rule."
+AC-18,Test results,PASS,153 tests collected. 0 failures and 0 errors. 18.6s runtime.
+AC-19,DQ documentation,PASS,The validation report contains the four required fields.
+AC-20,Analyst documentation,PASS,12 pages verified in the exported analyst guide.
