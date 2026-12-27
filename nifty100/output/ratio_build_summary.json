@@ -1,0 +1,31 @@
+{
+  "companies": 92,
+  "company_periods": 1155,
+  "periods_with_all_three_statements": 1041,
+  "numeric_kpi_columns_excluding_sales_and_pat_inputs": 64,
+  "periods_with_all_core_kpis": 974,
+  "core_kpi_null_counts": {
+    "net_profit_margin_pct": 86,
+    "operating_profit_margin_pct": 98,
+    "return_on_equity_pct": 100,
+    "debt_to_equity": 15,
+    "interest_coverage": 134,
+    "asset_turnover": 101,
+    "free_cash_flow_cr": 101,
+    "capex_cr": 101,
+    "earnings_per_share": 89,
+    "book_value_per_share": 28,
+    "dividend_payout_ratio_pct": 89,
+    "total_debt_cr": 15,
+    "cash_from_operations_cr": 101,
+    "return_on_capital_employed_pct": 112
+  },
+  "workbook_checks": 20,
+  "workbook_checks_passed": 20,
+  "foreign_key_violations": 0,
+  "null_only_required_kpis": [],
+  "screener_preview_count": 38,
+  "screener_preview_in_expected_range": true,
+  "source_status": "provisional_pending_sprint_1_signoff",
+  "team_lead_review": "pending"
+}
