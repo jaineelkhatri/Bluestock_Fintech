@@ -1,0 +1,49 @@
+company_id,year,previous_pattern_label,pattern_label
+ABB,2024-03,Mixed,Shareholder Returns (proxy)
+ADANIENSOL,2024-03,Mixed,Shareholder Returns (proxy)
+ADANIENT,2024-03,Shareholder Returns (proxy),Mixed
+ADANIGREEN,2024-03,Shareholder Returns (proxy),Mixed
+ASIANPAINT,2024-03,Reinvestor,Shareholder Returns (proxy)
+AXISBANK,2024-03,Mixed,Growth Funded by Debt
+BAJAJ-AUTO,2024-03,Liquidating Assets,Reinvestor
+BANKBARODA,2024-03,Pre-Revenue,Growth Funded by Debt
+BEL,2024-03,Liquidating Assets,Shareholder Returns (proxy)
+BRITANNIA,2024-03,Shareholder Returns (proxy),Liquidating Assets
+CANBK,2024-03,Growth Funded by Debt,Reinvestor
+CIPLA,2024-03,Shareholder Returns (proxy),Reinvestor
+COALINDIA,2024-03,Shareholder Returns (proxy),Reinvestor
+DABUR,2024-03,Reinvestor,Shareholder Returns (proxy)
+DIVISLAB,2024-03,Shareholder Returns (proxy),Reinvestor
+DLF,2024-03,Shareholder Returns (proxy),Mixed
+DRREDDY,2024-03,Shareholder Returns (proxy),Reinvestor
+GAIL,2024-03,Mixed,Shareholder Returns (proxy)
+GODREJCP,2024-03,Shareholder Returns (proxy),Mixed
+HAVELLS,2024-03,Liquidating Assets,Shareholder Returns (proxy)
+HDFCBANK,2024-03,Mixed,Liquidating Assets
+HDFCLIFE,2024-03,Mixed,Shareholder Returns (proxy)
+HEROMOTOCO,2024-03,Reinvestor,Shareholder Returns (proxy)
+HINDUNILVR,2024-03,Reinvestor,Shareholder Returns (proxy)
+ICICIBANK,2024-03,Growth Funded by Debt,Mixed
+ICICIPRULI,2024-03,Reinvestor,Asset Sales to Fund Outflows
+INDIGO,2024-03,Reinvestor,Shareholder Returns (proxy)
+INDUSINDBK,2024-03,Growth Funded by Debt,Pre-Revenue
+ITC,2024-03,Reinvestor,Liquidating Assets
+JINDALSTEL,2024-03,Shareholder Returns (proxy),Mixed
+JIOFIN,2024-03,Shareholder Returns (proxy),Asset Sales to Fund Outflows
+KOTAKBANK,2024-03,Growth Funded by Debt,Mixed
+LICI,2024-03,Shareholder Returns (proxy),Reinvestor
+LODHA,2024-03,Liquidating Assets,Mixed
+LT,2024-03,Shareholder Returns (proxy),Liquidating Assets
+LTIM,2024-03,Reinvestor,Shareholder Returns (proxy)
+MOTHERSON,2024-03,Shareholder Returns (proxy),Mixed
+PNB,2024-03,Mixed,Growth Funded by Debt
+RELIANCE,2024-03,Mixed,Shareholder Returns (proxy)
+SBIN,2024-03,Growth Funded by Debt,Reinvestor
+SHRIRAMFIN,2024-03,Distress Signal,Growth Funded by Debt
+SUNPHARMA,2024-03,Mixed,Shareholder Returns (proxy)
+TATACONSUM,2024-03,Shareholder Returns (proxy),Mixed
+TATAPOWER,2024-03,Mixed,Shareholder Returns (proxy)
+TATASTEEL,2024-03,Shareholder Returns (proxy),Reinvestor
+TITAN,2024-03,Mixed,Reinvestor
+TORNTPHARM,2024-03,Mixed,Shareholder Returns (proxy)
+TRENT,2024-03,Shareholder Returns (proxy),Reinvestor
