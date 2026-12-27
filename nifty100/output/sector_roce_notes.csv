@@ -1,0 +1,93 @@
+company_id,year,sector,sub_sector,calculated_roce_pct,snapshot_roce_pct,peer_median_pct,benchmark_group,peer_observations,gap_to_peer_median_pp,snapshot_gap_pp,snapshot_note
+ABB,2024-03,Industrials,Capital Goods,36.541512427287145,46.0,,,0,,-9.458487572712855,Undated company snapshot; compare for review only
+ADANIENSOL,2024-03,Energy,Power & Utilities,7.915753052644284,9.0,,,0,,-1.084246947355716,Undated company snapshot; compare for review only
+ADANIENT,2024-03,Industrials,Conglomerates,7.984787232004292,11.6,,,0,,-3.6152127679957076,Undated company snapshot; compare for review only
+ADANIGREEN,2024-03,Energy,Renewable Energy,7.249772398650458,96.5,,,0,,-89.25022760134954,Undated company snapshot; compare for review only
+ADANIPORTS,2024-03,Industrials,Infrastructure,11.44374462092168,12.9,,,0,,-1.4562553790783195,Undated company snapshot; compare for review only
+ADANIPOWER,2024-03,Energy,Power & Utilities,18.385823227581948,32.2,,,0,,-13.814176772418055,Undated company snapshot; compare for review only
+AMBUJACEM,2024-03,Materials,Cement,11.33198908788993,12.8,,,0,,-1.4680109121100706,Undated company snapshot; compare for review only
+APOLLOHOSP,2024-03,Healthcare,Healthcare,13.913114353248023,17.2,,,0,,-3.2868856467519763,Undated company snapshot; compare for review only
+ASIANPAINT,2024-03,Materials,Paints & Coatings,31.75172153570418,41.75,,,0,,-9.998278464295819,Undated company snapshot; compare for review only
+ATGL,2024-03,Energy,Gas Distribution,18.41541755888651,21.2,,,0,,-2.784582441113489,Undated company snapshot; compare for review only
+AXISBANK,2024-03,Financials,Private Banks,2.5207167817120824,7.06,4.801033923800871,Private Banks,5,-2.2803171420887884,-4.539283218287917,Undated company snapshot; compare for review only
+BAJAJ-AUTO,2024-03,Consumer Discretionary,Two Wheelers,27.207358942799765,33.5,,,0,,-6.292641057200235,Undated company snapshot; compare for review only
+BAJAJFINSV,2024-03,Financials,Diversified Financials,11.44874463510097,21.14,6.276665935091646,Diversified Financials,2,5.172078700009324,-9.69125536489903,Undated company snapshot; compare for review only
+BAJAJHLDNG,2024-03,Financials,Holding Companies,2.8134781808138465,13.1,4.166013587646808,Financials,21,-1.3525354068329616,-10.286521819186152,Undated company snapshot; compare for review only
+BAJFINANCE,2024-03,Financials,Consumer Finance,4.166013587646808,11.9,4.0643421983857175,Consumer Finance,3,0.10167138926109054,-7.733986412353192,Undated company snapshot; compare for review only
+BANKBARODA,2024-03,Financials,Public Sector Banks,2.7122786903374316,6.33,2.903563849910106,Public Sector Banks,2,-0.19128515957267433,-3.6177213096625684,Undated company snapshot; compare for review only
+BEL,2024-03,Industrials,Defence Electronics,3628.3464566929133,34.6,,,0,,3593.7464566929134,Undated company snapshot; compare for review only
+BHARTIARTL,2024-03,Communication Services,Telecommunications,12.995496477326457,13.1,,,0,,-0.1045035226735429,Undated company snapshot; compare for review only
+BHEL,2024-03,Industrials,Capital Goods,1.3876374121463328,3.28,,,0,,-1.892362587853667,Undated company snapshot; compare for review only
+BOSCHLTD,2024-03,Consumer Discretionary,Auto Ancillaries,13.756919771957365,20.6,,,0,,-6.843080228042636,Undated company snapshot; compare for review only
+BPCL,2024-03,Energy,Oil & Gas Refining,28.649200669564017,32.1,,,0,,-3.4507993304359843,Undated company snapshot; compare for review only
+BRITANNIA,2024-03,Consumer Staples,Food Products,47.735597735597736,48.9,,,0,,-1.1644022644022627,Undated company snapshot; compare for review only
+CANBK,2024-03,Financials,Public Sector Banks,3.0948490094827803,6.63,2.903563849910106,Public Sector Banks,2,0.19128515957267433,-3.5351509905172196,Undated company snapshot; compare for review only
+CHOLAFIN,2024-03,Financials,Consumer Finance,3.3666952254848512,10.4,4.0643421983857175,Consumer Finance,3,-0.6976469729008663,-7.033304774515149,Undated company snapshot; compare for review only
+CIPLA,2024-03,Healthcare,Pharmaceuticals,67.603154227031,22.8,,,0,,44.803154227031,Undated company snapshot; compare for review only
+COALINDIA,2024-03,Materials,Mining & Metals,98.16700839187479,63.6,,,0,,34.567008391874786,Undated company snapshot; compare for review only
+DABUR,2024-03,Consumer Staples,Personal Products,17.816757189920754,22.3,,,0,,-4.483242810079247,Undated company snapshot; compare for review only
+DIVISLAB,2024-03,Healthcare,Pharmaceuticals,13.49639015765434,16.5,,,0,,-3.0036098423456608,Undated company snapshot; compare for review only
+DLF,2024-03,Real Estate,Real Estate,4.464023494860499,5.74,,,0,,-1.275976505139501,Undated company snapshot; compare for review only
+DMART,2024-03,Consumer Discretionary,Retail,17.49611197511664,19.4,,,0,,-1.9038880248833578,Undated company snapshot; compare for review only
+DRREDDY,2024-03,Healthcare,Pharmaceuticals,21.361052353252248,26.5,,,0,,-5.138947646747752,Undated company snapshot; compare for review only
+EICHERMOT,2024-03,Consumer Discretionary,Two Wheelers,20.206889081455806,31.1,,,0,,-10.893110918544195,Undated company snapshot; compare for review only
+GAIL,2024-03,Energy,Gas Distribution,10.772236337318176,14.7,,,0,,-3.927763662681823,Undated company snapshot; compare for review only
+GODREJCP,2024-03,Consumer Staples,Personal Products,17.168141592920357,26.49,,,0,,-9.321858407079642,Undated company snapshot; compare for review only
+GRASIM,2024-03,Industrials,Diversified Industrials,9.828704031743781,9.3,,,0,,0.5287040317437803,Undated company snapshot; compare for review only
+HAL,2024-03,Industrials,Defence & Aerospace,2590.993788819876,38.9,,,0,,2552.093788819876,Undated company snapshot; compare for review only
+HAVELLS,2024-03,Industrials,Consumer Electricals,19.90967741935484,24.4,,,0,,-4.490322580645159,Undated company snapshot; compare for review only
+HCLTECH,2024-03,Information Technology,IT Services,27.05313357020305,29.6,,,0,,-2.5468664297969497,Undated company snapshot; compare for review only
+HDFCBANK,2024-03,Financials,Private Banks,4.801033923800871,7.67,4.801033923800871,Private Banks,5,0.0,-2.868966076199129,Undated company snapshot; compare for review only
+HDFCLIFE,2024-03,Financials,Life Insurance,645.952868852459,6.61,342.5016135868033,Life Insurance,4,303.45125526565573,639.342868852459,Undated company snapshot; compare for review only
+HEROMOTOCO,2024-03,Consumer Discretionary,Two Wheelers,173.7066375307293,29.1,,,0,,144.6066375307293,Undated company snapshot; compare for review only
+HINDALCO,2024-03,Materials,Metals & Mining,113.57952517507476,11.3,,,0,,102.27952517507477,Undated company snapshot; compare for review only
+HINDUNILVR,2024-03,Consumer Staples,FMCG,87.32306174338734,27.2,,,0,,60.12306174338734,Undated company snapshot; compare for review only
+ICICIBANK,2024-03,Financials,Private Banks,5.11888931768417,7.6,4.801033923800871,Private Banks,5,0.3178553938832991,-2.4811106823158298,Undated company snapshot; compare for review only
+ICICIGI,2024-03,Financials,General Insurance,145.22875816993462,22.5,4.166013587646808,Financials,21,141.06274458228782,122.72875816993462,Undated company snapshot; compare for review only
+ICICIPRULI,2024-03,Financials,Life Insurance,753.9778779188856,8.75,342.5016135868033,Life Insurance,4,411.47626433208234,745.2278779188856,Undated company snapshot; compare for review only
+INDIGO,2024-03,Consumer Discretionary,Airlines,4953.540772532189,24.5,,,0,,4929.040772532189,Undated company snapshot; compare for review only
+INDUSINDBK,2024-03,Financials,Private Banks,3.4759622860212316,7.93,4.801033923800871,Private Banks,5,-1.3250716377796392,-4.454037713978768,Undated company snapshot; compare for review only
+INFY,2024-03,Information Technology,IT Services,32.906970717802544,40.0,,,0,,-7.093029282197456,Undated company snapshot; compare for review only
+IOC,2024-03,Energy,Oil & Gas Refining,18.915027923238778,21.31,,,0,,-2.3949720767612206,Undated company snapshot; compare for review only
+IRCTC,2024-03,Consumer Discretionary,Travel & Tourism,42.82674772036474,53.8,,,0,,-10.973252279635254,Undated company snapshot; compare for review only
+IRFC,2024-03,Financials,Speciality Finance,5.746523336036321,5.73,5.746523336036321,Speciality Finance,3,0.0,0.016523336036320835,Undated company snapshot; compare for review only
+ITC,2024-03,Consumer Staples,Diversified FMCG,32.63868466782516,34.76,,,0,,-2.121315332174838,Undated company snapshot; compare for review only
+JINDALSTEL,2024-03,Materials,Steel,12.14055405672172,13.2,,,0,,-1.0594459432782788,Undated company snapshot; compare for review only
+JIOFIN,2024-03,Financials,Diversified Financials,1.104587235082323,2.16,6.276665935091646,Diversified Financials,2,-5.172078700009323,-1.0554127649176772,Undated company snapshot; compare for review only
+JSWENERGY,2024-03,Energy,Power & Utilities,7.15389752886175,8.59,,,0,,-1.4361024711382502,Undated company snapshot; compare for review only
+JSWSTEEL,2024-03,Materials,Steel,12.064375531985535,13.36,,,0,,-1.2956244680144646,Undated company snapshot; compare for review only
+KOTAKBANK,2024-03,Financials,Private Banks,7.113136699541475,7.86,4.801033923800871,Private Banks,5,2.3121027757406045,-0.746863300458525,Undated company snapshot; compare for review only
+LICI,2024-03,Financials,Life Insurance,39.05035832114759,63.79,342.5016135868033,Life Insurance,4,-303.4512552656557,-24.739641678852408,Undated company snapshot; compare for review only
+LODHA,2024-03,Real Estate,Real Estate,9.77867842810029,11.1,,,0,,-1.3213215718997091,Undated company snapshot; compare for review only
+LT,2024-03,Industrials,Engineering & Construction,118.53411200144868,17.18,,,0,,101.35411200144867,Undated company snapshot; compare for review only
+LTIM,2024-03,Information Technology,IT Services,25.207116664403095,34.1,,,0,,-8.892883335596906,Undated company snapshot; compare for review only
+M&M,2024-03,Consumer Discretionary,Automobiles,11.535315751242587,26.98,,,0,,-15.444684248757413,Undated company snapshot; compare for review only
+MARUTI,2024-03,Consumer Discretionary,Automobiles,15.59092764270305,23.67,,,0,,-8.079072357296951,Undated company snapshot; compare for review only
+MOTHERSON,2024-03,Consumer Discretionary,Auto Ancillaries,11.962584369642121,13.7,,,0,,-1.7374156303578783,Undated company snapshot; compare for review only
+NAUKRI,2024-03,Communication Services,Internet & Platforms,1.999475547397404,3.65,,,0,,-1.650524452602596,Undated company snapshot; compare for review only
+NESTLEIND,2024-03,Consumer Staples,Food Products,143.14789687924016,185.43,,,0,,-42.28210312075984,Undated company snapshot; compare for review only
+NHPC,2024-03,Energy,Power & Utilities,5.083984676480081,7.67,,,0,,-2.586015323519919,Undated company snapshot; compare for review only
+NTPC,2024-03,Energy,Power & Utilities,8.86082631000827,10.58,,,0,,-1.719173689991731,Undated company snapshot; compare for review only
+ONGC,2024-03,Energy,Oil & Gas Exploration,15.108995188179117,19.71,,,0,,-4.601004811820884,Undated company snapshot; compare for review only
+PFC,2024-03,Financials,Speciality Finance,3.4803988753078574,9.96,5.746523336036321,Speciality Finance,3,-2.266124460728464,-6.479601124692143,Undated company snapshot; compare for review only
+PIDILITIND,2024-03,Materials,Specialty Chemicals,26.93139151211742,29.7,,,0,,-2.768608487882581,Undated company snapshot; compare for review only
+PNB,2024-03,Financials,Public Sector Banks,,1.63,2.903563849910106,Public Sector Banks,2,,,Undated company snapshot; compare for review only
+POWERGRID,2024-03,Energy,Power Transmission,12.689046909266978,13.2,,,0,,-0.5109530907330218,Undated company snapshot; compare for review only
+RECLTD,2024-03,Financials,Speciality Finance,9.294489608054098,10.0,5.746523336036321,Speciality Finance,3,3.547966272017777,-0.7055103919459018,Undated company snapshot; compare for review only
+RELIANCE,2024-03,Energy,Conglomerates,8.915648413697072,9.61,,,0,,-0.6943515863029273,Undated company snapshot; compare for review only
+SBILIFE,2024-03,Financials,Life Insurance,1.140327341024953,13.2,342.5016135868033,Life Insurance,4,-341.36128624577833,-12.059672658975046,Undated company snapshot; compare for review only
+SBIN,2024-03,Financials,Public Sector Banks,,6.16,2.903563849910106,Public Sector Banks,2,,,Undated company snapshot; compare for review only
+SHREECEM,2024-03,Materials,Cement,11.722348942260387,14.8,,,0,,-3.0776510577396134,Undated company snapshot; compare for review only
+SHRIRAMFIN,2024-03,Financials,Consumer Finance,4.0643421983857175,11.3,4.0643421983857175,Consumer Finance,3,0.0,-7.235657801614283,Undated company snapshot; compare for review only
+SIEMENS,2024-09,Industrials,Capital Goods,17.7411102583781,25.6,,,0,,-7.858889741621901,Undated company snapshot; compare for review only
+SUNPHARMA,2024-03,Healthcare,Pharmaceuticals,15.627194096293751,17.3,,,0,,-1.6728059037062497,Undated company snapshot; compare for review only
+TATACONSUM,2024-03,Consumer Staples,Food & Beverages,9.762465444865363,10.6,,,0,,-0.8375345551346367,Undated company snapshot; compare for review only
+TATAMOTORS,2024-03,Consumer Discretionary,Automobiles,16.79050889790821,20.1,,,0,,-3.3094911020917905,Undated company snapshot; compare for review only
+TATAPOWER,2024-03,Energy,Power & Utilities,8.076006740658958,11.1,,,0,,-3.023993259341042,Undated company snapshot; compare for review only
+TATASTEEL,2024-03,Materials,Steel,6.903867304610952,7.02,,,0,,-0.11613269538904714,Undated company snapshot; compare for review only
+TCS,2024-03,Information Technology,IT Services,60.2081007004365,64.3,,,0,,-4.091899299563494,Undated company snapshot; compare for review only
+TECHM,2024-03,Information Technology,IT Services,9.207012257755256,11.9,,,0,,-2.6929877422447444,Undated company snapshot; compare for review only
+TITAN,2024-03,Consumer Discretionary,Gems & Jewellery,18.891697764937202,22.7,,,0,,-3.808302235062797,Undated company snapshot; compare for review only
+TORNTPHARM,2024-03,Healthcare,Pharmaceuticals,23.533737819452107,23.2,,,0,,0.33373781945210723,Undated company snapshot; compare for review only
+TRENT,2024-03,Consumer Discretionary,Retail,22.33293248582718,23.8,,,0,,-1.4670675141728218,Undated company snapshot; compare for review only
+TVSMOTOR,2024-03,Consumer Discretionary,Two Wheelers,13.799939005794448,,,,0,,,Undated company snapshot; compare for review only
